@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>Aleksandre's Portal</title>
+    <style>
+        body { font-family: sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 350px; text-align: center; }
+        input { width: 80%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; margin: 5px; transition: 0.3s; }
+        button:hover { background: #0056b3; }
+        #content { display: none; }
+        .hidden { display: none; }
+        .video-container { margin-top: 15px; background: #eee; padding: 10px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="card" id="login-box">
+    <h2>შესვლა</h2>
+    <input type="text" id="username" placeholder="ჩაწერე სახელი...">
+    <br>
+    <button onclick="checkUser()">შესვლა</button>
+</div>
+
+<div class="card" id="content">
+    <h2 id="welcome-msg"></h2>
+    <p>მოგესალმებით თქვენს პანელში!</p>
+    
+    <hr>
+    
+    <div id="buttons-area">
+        <button onclick="showSection('post')">პოსტის ნახვა</button>
+        <button onclick="showSection('video')">ვიდეოს ნახვა</button>
+        <button onclick="alert('ეს არის დამატებითი ფუნქცია 1')">ღილაკი 1</button>
+        <button onclick="alert('ეს არის დამატებითი ფუნქცია 2')">ღილაკი 2</button>
+        <button onclick="changeBg()">ფონის შეცვლა</button>
+        <button onclick="location.reload()" style="background: #dc3545;">გამოსვლა</button>
+    </div>
+
+    <div id="post-section" class="hidden">
+        <h3>ჩემი პოსტი</h3>
+        <p>ეს არის ექსკლუზიური ტექსტი, რომელიც მხოლოდ ალექსანდრესთვისაა!</p>
+    </div>
+
+    <div id="video-section" class="hidden">
+        <h3>ვიდეო კონტენტი</h3>
+        <div class="video-container">
+            <iframe width="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    function checkUser() {
+        const name = document.getElementById('username').value.toLowerCase();
+        if (name === "aleksandre") {
+            document.getElementById('login-box').style.display = 'none';
+            document.getElementById('content').style.display = 'block';
+            document.getElementById('welcome-msg').innerText = "გამარჯობა, " + name + "!";
+        } else {
+            alert("წვდომა უარყოფილია! მხოლოდ 'aleksandre'-ს შეუძლია შესვლა.");
+        }
+    }
+
+    function showSection(section) {
+        // ჯერ ვმალავთ ყველაფერს
+        document.getElementById('post-section').classList.add('hidden');
+        document.getElementById('video-section').classList.add('hidden');
+        
+        // ვაჩენთ არჩეულს
+        document.getElementById(section + '-section').classList.remove('hidden');
+    }
+
+    function changeBg() {
+        const colors = ['#f0f2f5', '#e3f2fd', '#f1f8e9', '#fff3e0'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+        document.body.style.background = randomColor;
+    }
+</script>
+
+</body>
+</html>
